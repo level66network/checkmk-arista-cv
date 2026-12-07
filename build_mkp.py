@@ -7,6 +7,7 @@ A checkmk MKP is a gzipped tar archive with this internal layout:
   info.json                   JSON version of the same metadata (required by Exchange)
   agents.tar                  files for local/agents/
   cmk_addons_plugins.tar      files for local/lib/python3/cmk/plugins/
+  lib.tar                     files for local/lib/ (bundled cvprac, see `make vendor`)
 
 Run from the repo root:
   python3 build_mkp.py
@@ -25,8 +26,8 @@ PACKAGE_INFO: dict = {
     "author": "level66.network UG (haftungsbeschränkt)",
     "description": (
         "Special agent and check plugins for Arista CloudVision (CVP / CVaaS). "
-        "Monitors device connection status, compliance, streaming telemetry, "
-        "pending tasks, and last contact time per device, plus service account "
+        "Monitors device connection status, compliance and streaming telemetry "
+        "per device, plus service account "
         "token expiry on the CVP/CVaaS host. Supports "
         "username/password and service account token auth for CloudVision Portal (CVP), "
         "and token auth for CloudVision as a Service (CVaaS). Includes piggyback mode "
@@ -52,6 +53,7 @@ PACKAGE_INFO: dict = {
             "arista_cv/server_side_calls/special_agent_arista_cv.py",
         ],
         "lib": [
+            "python3/cvprac/LICENSE",
             "python3/cvprac/__init__.py",
             "python3/cvprac/cvp_api.py",
             "python3/cvprac/cvp_client.py",
