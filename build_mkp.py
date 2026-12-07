@@ -63,7 +63,7 @@ PACKAGE_INFO: dict = {
     "name": "arista_cv",
     "title": "Arista CloudVision (CVP / CVaaS)",
     "version": "1.1.0",
-    "version.min_required": "2.3.0p0",
+    "version.min_required": "2.5.0p6",
     "version.packaged": "2.5.0p6",
     "version.usable_until": None,
 }
