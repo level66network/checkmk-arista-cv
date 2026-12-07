@@ -121,8 +121,8 @@ Run a **service discovery** on the CloudVision host. You should see:
 
 ## Versions
 
-Releases use semantic versioning, tagged `vX.Y.Z`. The package version is the tag without the
-`v`. Each release on GitHub has the `.mkp` file attached.
+Releases are tagged `vYY.MM.XX` (year, month, number). The package version drops the leading
+zeros: `v26.12.02` becomes `26.12.2`.
 
 ## Building from source
 
