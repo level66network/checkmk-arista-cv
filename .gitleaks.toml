@@ -2,3 +2,10 @@
 
 [extend]
 useDefault = true
+
+# False positive: the text "valid_until=None" in a design note that has since been
+# removed. It is not a secret.
+[[allowlists]]
+condition = "AND"
+commits = ["d21e39ade6f29c912d4170ee8e7265e52180e082"]
+paths = ['''^docs/superpowers/specs/2026-06-25-token-expiry-monitoring-design\.md$''']
