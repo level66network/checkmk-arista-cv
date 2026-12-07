@@ -20,7 +20,19 @@ import binascii
 import json
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+def read_secret(reference: str) -> str:
+    """Resolve "<id>:<password store file>" through the checkmk password store."""
+    # Only available inside a checkmk site, which is the only caller passing a reference.
+    from cmk.utils import password_store
+
+    password_id, separator, store_file = reference.partition(":")
+    if not separator:
+        raise ValueError("expected a reference of the form ID:FILE")
+    return password_store.lookup(Path(store_file), password_id)
 
 
 def parse_args() -> argparse.Namespace:
@@ -35,6 +47,8 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Service account token (on-prem or CVaaS; mutually exclusive with --username/--password)",
     )
+    parser.add_argument("--password-ref", help="Password store reference instead of --password")
+    parser.add_argument("--token-ref", help="Password store reference instead of --token")
     parser.add_argument(
         "--cvaas",
         action="store_true",
@@ -61,6 +75,14 @@ def parse_args() -> argparse.Namespace:
     )
 
     args = parser.parse_args()
+
+    try:
+        if args.password_ref:
+            args.password = read_secret(args.password_ref)
+        if args.token_ref:
+            args.token = read_secret(args.token_ref)
+    except (OSError, ValueError) as exc:
+        parser.error(f"cannot read the secret: {exc}")
 
     if args.cvaas:
         if not args.token:
