@@ -1,0 +1,11 @@
+# Secret scan configuration for the "gitleaks" CI job. All default rules apply.
+
+[extend]
+useDefault = true
+
+# False positive: the text "valid_until=None" in a design note that has since been
+# removed. It is not a secret.
+[[allowlists]]
+condition = "AND"
+commits = ["4e9bf01ff8a73389c71df6b434346815ce773a4f"]
+paths = ['''^docs/superpowers/specs/2026-06-25-token-expiry-monitoring-design\.md$''']

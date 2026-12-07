@@ -11,7 +11,7 @@ Monitor devices managed by **Arista CloudVision**, either a self-hosted **CloudV
 | Arista CVP (on-prem) | Any supported version |
 | Arista CVaaS | Token auth requires CVP 2020.3.0+ |
 
-> **cvprac** (Arista's REST client library) is bundled inside the MKP and requires no separate installation.
+> **cvprac** (Arista's REST client library) is bundled inside the MKP and requires no separate installation. See [License](#license).
 
 ## What it monitors
 
@@ -106,7 +106,7 @@ Fill in the required fields:
 |-------|-----|-------|
 | Deployment type | CloudVision Portal (CVP) | CloudVision as a Service (CVaaS) |
 | Authentication | Username/Password **or** Service Account Token | Service Account Token (required) |
-| Endpoint | _(taken from host address)_ | Regional hostname (e.g. `www.arista.io`) |
+| Hostname / endpoint | CVP hostname or IP | Regional hostname (e.g. `www.arista.io`) |
 | HTTPS port | 443 (default) | — |
 
 Optionally enable **piggyback mode** to push an **Arista CVP Status** service onto each device's own checkmk host. If you do, set **Piggyback host identifier** to match the field (hostname / FQDN / IP) that checkmk uses as the host name for those devices.
@@ -117,19 +117,27 @@ Run a **service discovery** on the CloudVision host. You should see:
 
 - One **Arista CVP Info** service (software version)
 - One **Arista CVP Device \<hostname\>** service per managed device
+- With token authentication, the [token expiry services](#service-account-token-expiry)
+
+## Versions
+
+Releases are tagged `vYY.MM.XX` (year, month, number). The package version drops the leading
+zeros: `v26.12.02` becomes `26.12.2`.
 
 ## Building from source
 
 ```
-python3 build_mkp.py        # produces arista_cv-<version>.mkp
+make build        # downloads cvprac, then produces arista_cv-<version>.mkp
 ```
 
-or simply:
-
-```
-make build
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and pull requests.
 
 ## Author
 
 [level66.network UG (haftungsbeschränkt)](https://level66.network)
+
+## License
+
+MIT, see [LICENSE](LICENSE). The MKP also bundles [cvprac](https://github.com/aristanetworks/cvprac),
+Copyright (c) Arista Networks, under the BSD 3-Clause license; its license text is shipped in the
+package as `lib/python3/cvprac/LICENSE`.
